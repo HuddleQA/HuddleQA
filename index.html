@@ -27,75 +27,53 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--dark);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px;
+    background: var(--bg); color: var(--dark); min-height: 100vh;
+    display: flex; justify-content: center; padding: 40px 20px;
   }
   .wrap { max-width: 680px; width: 100%; }
   .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
-  .logo-mark {
-    width: 40px; height: 40px; background: var(--gold); border-radius: 9px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
+  .logo-mark { width: 40px; height: 40px; background: var(--gold); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .logo-mark svg { width: 22px; height: 22px; fill: white; }
   .logo-name { font-size: 19px; font-weight: 600; color: var(--dark); }
   .logo-sub { font-size: 13px; color: var(--text-light); }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .section-title {
-    font-size: 12px; font-weight: 600; color: var(--text-light);
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px;
-  }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .section-title { font-size: 12px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field label { font-size: 13px; color: var(--text-mid); font-weight: 500; }
-  select, input[type=text] {
-    width: 100%; height: 38px; border-radius: 8px; border: 1px solid var(--border-strong);
-    background: var(--surface); color: var(--dark); font-size: 14px; padding: 0 10px;
-    font-family: inherit;
-  }
+  select, input[type=text] { width: 100%; height: 38px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--dark); font-size: 14px; padding: 0 10px; font-family: inherit; }
   select:focus, input[type=text]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,160,32,0.15); }
-  .upload-area {
-    border: 1.5px dashed var(--border-strong); border-radius: 10px; padding: 32px 16px;
-    text-align: center; cursor: pointer; transition: border-color .15s, background .15s; position: relative;
-  }
+  .tab-row { display: flex; gap: 0; margin-bottom: 16px; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+  .tab-btn { flex: 1; padding: 9px 12px; border: none; background: var(--surface); color: var(--text-mid); font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background .15s, color .15s; }
+  .tab-btn:first-child { border-right: 1px solid var(--border-strong); }
+  .tab-btn.active { background: var(--gold); color: white; }
+  .tab-btn:hover:not(.active) { background: #FFF8F0; }
+  .drive-input-row { display: flex; gap: 8px; }
+  .drive-input-row input { flex: 1; }
+  .btn-fetch { height: 38px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; color: #B8770F; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .btn-fetch:hover { background: #FFFBF2; }
+  .btn-fetch:disabled { opacity: .5; cursor: not-allowed; }
+  .drive-hint { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+  .upload-area { border: 1.5px dashed var(--border-strong); border-radius: 10px; padding: 32px 16px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; position: relative; }
   .upload-area:hover, .upload-area.drag { border-color: var(--gold); background: #FFFBF2; }
   .upload-area input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
   .upload-icon { font-size: 30px; margin-bottom: 8px; }
   .upload-label { font-size: 14px; color: var(--text-mid); margin-bottom: 4px; }
   .upload-hint { font-size: 12px; color: var(--text-light); }
-  .file-chosen {
-    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-    background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 8px; margin-top: 10px;
-  }
-  .file-chosen .icon { color: var(--green); font-size: 16px; }
+  .file-chosen { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 8px; margin-top: 10px; }
+  .file-chosen .icon { color: var(--green); }
   .file-name { font-size: 13px; color: var(--green); font-weight: 500; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .file-remove { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 18px; padding: 2px 6px; line-height: 1; }
   .file-remove:hover { color: var(--red); }
-  .auth-strip {
-    display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface); margin-bottom: 16px;
-  }
+  .auth-strip { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); margin-bottom: 16px; }
   .auth-dot { width: 9px; height: 9px; border-radius: 50%; background: #ccc; flex-shrink: 0; }
   .auth-dot.connected { background: var(--green); }
   .auth-text { font-size: 13px; color: var(--text-mid); flex: 1; }
   .auth-text strong { color: var(--dark); }
-  .btn-auth {
-    padding: 7px 16px; border-radius: 8px; border: 1px solid var(--gold);
-    background: transparent; color: #B8770F; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
-  }
+  .btn-auth { padding: 7px 16px; border-radius: 8px; border: 1px solid var(--gold); background: transparent; color: #B8770F; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
   .btn-auth:hover { background: #FFFBF2; }
   .btn-auth.disconnect { border-color: var(--red); color: var(--red); }
-  .btn-generate {
-    width: 100%; height: 48px; border-radius: 10px; border: none; background: var(--gold);
-    color: white; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit;
-    transition: opacity .15s, transform .1s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px;
-  }
+  .btn-generate { width: 100%; height: 48px; border-radius: 10px; border: none; background: var(--gold); color: white; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity .15s, transform .1s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
   .btn-generate:hover:not(:disabled) { opacity: .9; }
   .btn-generate:active:not(:disabled) { transform: scale(0.99); }
   .btn-generate:disabled { opacity: .45; cursor: not-allowed; }
@@ -113,11 +91,7 @@
   .progress-bar { height: 4px; background: #eee; border-radius: 2px; margin: 12px 0 6px; overflow: hidden; }
   .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width .4s ease; width: 0%; }
   .progress-label { font-size: 12px; color: var(--text-light); margin-bottom: 4px; }
-  .btn-download, .btn-drive {
-    display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; margin-right: 8px;
-    padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
-    font-family: inherit; text-decoration: none;
-  }
+  .btn-download, .btn-drive { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; margin-right: 8px; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; }
   .btn-download { border: 1px solid var(--border-strong); background: var(--surface); color: var(--dark); }
   .btn-download:hover { background: #F5F5F5; }
   .btn-drive { border: 1px solid var(--green); background: var(--green-bg); color: var(--green); }
@@ -126,9 +100,10 @@
   .verdict-ready { background: var(--green-bg); color: var(--green); }
   .verdict-fix { background: var(--amber-bg); color: var(--amber); }
   .verdict-rework { background: var(--red-bg); color: var(--red); }
-  .drive-saving { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--green); margin-top: 6px; }
+  .drive-saving { font-size: 12px; color: var(--green); margin-top: 6px; }
   .drive-error { font-size: 12px; color: var(--red); margin-top: 6px; }
   .footer-note { text-align: center; font-size: 12px; color: var(--text-light); margin-top: 24px; }
+  .fetching-indicator { font-size: 13px; color: var(--text-mid); margin-top: 8px; display: none; }
 </style>
 </head>
 <body>
@@ -146,7 +121,7 @@
 
   <div class="auth-strip" id="authStrip">
     <div class="auth-dot" id="authDot"></div>
-    <div class="auth-text" id="authText">Connect Google Drive to save reports automatically</div>
+    <div class="auth-text" id="authText">Connect Google Drive to save reports and load LP docs by link</div>
     <button class="btn-auth" id="btnAuth">Connect</button>
   </div>
 
@@ -195,28 +170,45 @@
 
   <div class="card">
     <div class="section-title">Lesson production doc</div>
-    <div class="upload-area" id="dropzone">
-      <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt">
-      <div class="upload-icon">📄</div>
-      <div class="upload-label">Drop your LP doc here, or click to browse</div>
-      <div class="upload-hint">PDF, Word (.docx), or plain text</div>
+    <div class="tab-row">
+      <button class="tab-btn active" id="tabLink">📎 Paste Drive link</button>
+      <button class="tab-btn" id="tabUpload">⬆ Upload file</button>
     </div>
-    <div class="file-chosen" id="fileChosen" style="display:none">
-      <span class="icon">✓</span>
-      <span class="file-name" id="fileName"></span>
-      <button class="file-remove" id="fileRemove" aria-label="Remove file">×</button>
+    <div id="panelLink">
+      <div class="drive-input-row">
+        <input type="text" id="driveLink" placeholder="Paste Google Drive link here…">
+        <button class="btn-fetch" id="btnFetch" disabled>Load</button>
+      </div>
+      <div class="drive-hint">Open your LP doc in Drive → Share → Copy link → paste above. Drive must be connected first.</div>
+      <div class="fetching-indicator" id="fetchingIndicator">⏳ Fetching from Drive…</div>
+      <div class="file-chosen" id="driveFileChosen" style="display:none">
+        <span class="icon">✓</span>
+        <span class="file-name" id="driveFileName"></span>
+        <button class="file-remove" id="driveFileRemove">×</button>
+      </div>
+    </div>
+    <div id="panelUpload" style="display:none">
+      <div class="upload-area" id="dropzone">
+        <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt">
+        <div class="upload-icon">📄</div>
+        <div class="upload-label">Drop your LP doc here, or click to browse</div>
+        <div class="upload-hint">PDF, Word (.docx), or plain text</div>
+      </div>
+      <div class="file-chosen" id="fileChosen" style="display:none">
+        <span class="icon">✓</span>
+        <span class="file-name" id="fileName"></span>
+        <button class="file-remove" id="fileRemove">×</button>
+      </div>
     </div>
   </div>
 
   <div class="card" style="padding:20px 24px">
-    <div class="section-title" style="margin-bottom:10px">Claude API key</div>
-    <input type="text" id="apiKey" placeholder="sk-ant-..." style="font-family:monospace;font-size:13px">
-    <div style="font-size:12px;color:var(--text-light);margin-top:6px">Stored only in your browser for this session. Ask your administrator if you don't have one.</div>
+    <div class="section-title" style="margin-bottom:10px">Gemini API key</div>
+    <input type="text" id="apiKey" placeholder="AIza… or AQ.Ab…" style="font-family:monospace;font-size:13px">
+    <div style="font-size:12px;color:var(--text-light);margin-top:6px">Free tier — no credit card needed. Get yours at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--gold)">aistudio.google.com</a>. Stored only in your browser for this session.</div>
   </div>
 
-  <button class="btn-generate" id="btnGenerate" disabled>
-    ✨ Generate QA report
-  </button>
+  <button class="btn-generate" id="btnGenerate" disabled>✨ Generate QA report</button>
 
   <div class="status-panel" id="statusPanel">
     <div class="status-header">
@@ -239,12 +231,11 @@
 <script>
 const CLIENT_ID = '525038306610-d93m751s1ne9dheudhlivkobdp33a05f.apps.googleusercontent.com';
 const FOLDER_ID = '11_BNZCZQIS5XZwDCDMGX2CqpZALA0IuH';
-const SCOPES = 'https://www.googleapis.com/auth/drive.file';
+const SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly';
 
 const QA_SYSTEM_PROMPT = `You are the Huddle QA Reviewer. You evaluate Huddle lesson production docs (LP docs) against the Huddle QA framework and return a structured JSON object — nothing else. No preamble, no explanation, no markdown fences. Return only raw JSON.
 
 EVALUATION FRAMEWORK:
-
 Assign each criterion: "yes", "partial", "flag", or "na"
 
 SECTION 1 — Gates (starred items must pass):
@@ -300,34 +291,27 @@ VERDICT:
 - "fix": 1-2 partials on starred items, or several partials across sections
 - "rework": any flag on a starred item, OR multiple flags, OR missing We Do, OR timing over 35 mins
 
-STRENGTHS (3-5 items): One sentence each. Concrete and direct — name the exact moment, technique, or phrase. No fluffy openers. Just the observation.
+STRENGTHS (3-5 items): One sentence each. Concrete and direct. No fluffy openers. Just the observation.
+FIXES: Light and observational, not directive. Exception: factual errors must include the correct information.
 
-FIXES: Light and observational, not directive. Name what you noticed; let the teacher decide how to address it. Exception: factual errors must include the correct information.
-
-Return ONLY this JSON structure, no other text:
+Return ONLY this JSON:
 {
-  "lessonTitle": "string (extracted from LP)",
+  "lessonTitle": "string",
   "verdict": "ready|fix|rework",
   "scores": {"yes": number, "partial": number, "flag": number, "na": number},
   "learnerActiveTime": {"percent": number, "note": "string"},
-  "strengths": ["string", "string", "string"],
-  "fixes": [
-    {"tag": "Gates|Design|Language|Engagement|You Do|Exit Ticket|Timing|Accuracy", "text": "string"}
-  ]
+  "strengths": ["string"],
+  "fixes": [{"tag": "Gates|Design|Language|Engagement|You Do|Exit Ticket|Timing|Accuracy", "text": "string"}]
 }`;
 
 let fileContent = null;
 let accessToken = null;
 
-const dropzone = document.getElementById('dropzone');
-const fileInput = document.getElementById('fileInput');
-const fileChosen = document.getElementById('fileChosen');
-const fileNameEl = document.getElementById('fileName');
-const fileRemove = document.getElementById('fileRemove');
-const btnGenerate = document.getElementById('btnGenerate');
 const btnAuth = document.getElementById('btnAuth');
 const authDot = document.getElementById('authDot');
 const authText = document.getElementById('authText');
+const btnGenerate = document.getElementById('btnGenerate');
+const apiKeyInput = document.getElementById('apiKey');
 const statusPanel = document.getElementById('statusPanel');
 const statusIcon = document.getElementById('statusIcon');
 const statusTitle = document.getElementById('statusTitle');
@@ -338,46 +322,99 @@ const progressLabel = document.getElementById('progressLabel');
 const downloadArea = document.getElementById('downloadArea');
 const verdictBadge = document.getElementById('verdictBadge');
 const driveStatus = document.getElementById('driveStatus');
-const apiKeyInput = document.getElementById('apiKey');
 
-// Restore saved API key for convenience within session
-try {
-  const saved = sessionStorage.getItem('huddle_qa_api_key');
-  if (saved) apiKeyInput.value = saved;
-} catch(e) {}
+try { const s = sessionStorage.getItem('huddle_qa_gemini_key'); if (s) apiKeyInput.value = s; } catch(e){}
 apiKeyInput.addEventListener('input', () => {
-  try { sessionStorage.setItem('huddle_qa_api_key', apiKeyInput.value); } catch(e) {}
+  try { sessionStorage.setItem('huddle_qa_gemini_key', apiKeyInput.value); } catch(e){}
   checkReady();
 });
 
-function checkReady() {
-  const teacher = document.getElementById('teacher').value;
-  const subject = document.getElementById('subject').value;
-  const grade = document.getElementById('grade').value;
-  const apiKey = apiKeyInput.value.trim();
-  btnGenerate.disabled = !(teacher && subject && grade && fileContent && apiKey);
+document.getElementById('tabLink').addEventListener('click', () => {
+  document.getElementById('tabLink').classList.add('active');
+  document.getElementById('tabUpload').classList.remove('active');
+  document.getElementById('panelLink').style.display = 'block';
+  document.getElementById('panelUpload').style.display = 'none';
+  fileContent = null; checkReady();
+});
+document.getElementById('tabUpload').addEventListener('click', () => {
+  document.getElementById('tabUpload').classList.add('active');
+  document.getElementById('tabLink').classList.remove('active');
+  document.getElementById('panelUpload').style.display = 'block';
+  document.getElementById('panelLink').style.display = 'none';
+  fileContent = null; checkReady();
+});
+
+const driveLinkInput = document.getElementById('driveLink');
+const btnFetch = document.getElementById('btnFetch');
+const fetchingIndicator = document.getElementById('fetchingIndicator');
+const driveFileChosen = document.getElementById('driveFileChosen');
+const driveFileName = document.getElementById('driveFileName');
+const driveFileRemove = document.getElementById('driveFileRemove');
+
+driveLinkInput.addEventListener('input', () => {
+  btnFetch.disabled = !(accessToken && driveLinkInput.value.trim());
+});
+
+function extractFileId(url) {
+  const patterns = [/\/file\/d\/([a-zA-Z0-9_-]+)/, /\/document\/d\/([a-zA-Z0-9_-]+)/, /id=([a-zA-Z0-9_-]+)/];
+  for (const p of patterns) { const m = url.match(p); if (m) return m[1]; }
+  return null;
 }
 
-['teacher','subject','grade','lessoncode'].forEach(id => {
-  document.getElementById(id).addEventListener('change', checkReady);
-  document.getElementById(id).addEventListener('input', checkReady);
+btnFetch.addEventListener('click', async () => {
+  const url = driveLinkInput.value.trim();
+  const fileId = extractFileId(url);
+  if (!fileId) { alert('Could not find a file ID in that link. Make sure you\'re pasting the full Google Drive share link.'); return; }
+  btnFetch.disabled = true;
+  fetchingIndicator.style.display = 'block';
+  driveFileChosen.style.display = 'none';
+  fileContent = null;
+  try {
+    const metaResp = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?fields=name,mimeType&supportsAllDrives=true`, { headers: { 'Authorization': 'Bearer ' + accessToken } });
+    if (!metaResp.ok) throw new Error('Could not access file. Make sure the file is shared with your account.');
+    const meta = await metaResp.json();
+    let text = '';
+    if (meta.mimeType === 'application/vnd.google-apps.document') {
+      const exportResp = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}/export?mimeType=text/plain&supportsAllDrives=true`, { headers: { 'Authorization': 'Bearer ' + accessToken } });
+      if (!exportResp.ok) throw new Error('Could not export file.');
+      text = await exportResp.text();
+    } else {
+      const dlResp = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media&supportsAllDrives=true`, { headers: { 'Authorization': 'Bearer ' + accessToken } });
+      if (!dlResp.ok) throw new Error('Could not download file.');
+      const buf = await dlResp.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      for (let i = 0; i < bytes.length; i++) {
+        const c = bytes[i]; if (c >= 32 && c < 127) text += String.fromCharCode(c); else if (c === 10 || c === 13) text += '\n';
+      }
+      text = text.replace(/ {3,}/g,'  ').replace(/\n{4,}/g,'\n\n').trim();
+    }
+    fileContent = text.slice(0,40000);
+    driveFileName.textContent = meta.name;
+    driveFileChosen.style.display = 'flex';
+    fetchingIndicator.style.display = 'none';
+    checkReady();
+  } catch(e) {
+    fetchingIndicator.style.display = 'none';
+    btnFetch.disabled = false;
+    alert('Error loading file: ' + e.message);
+  }
 });
+
+driveFileRemove.addEventListener('click', () => {
+  fileContent = null; driveLinkInput.value = ''; driveFileChosen.style.display = 'none'; btnFetch.disabled = true; checkReady();
+});
+
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const fileChosen = document.getElementById('fileChosen');
+const fileNameEl = document.getElementById('fileName');
+const fileRemove = document.getElementById('fileRemove');
 
 dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
 dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
-dropzone.addEventListener('drop', e => {
-  e.preventDefault();
-  dropzone.classList.remove('drag');
-  if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-});
+dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.classList.remove('drag'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
 fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
-fileRemove.addEventListener('click', () => {
-  fileContent = null;
-  fileInput.value = '';
-  fileChosen.style.display = 'none';
-  dropzone.style.display = 'block';
-  checkReady();
-});
+fileRemove.addEventListener('click', () => { fileContent = null; fileInput.value = ''; fileChosen.style.display = 'none'; dropzone.style.display = 'block'; checkReady(); });
 
 function handleFile(f) {
   fileNameEl.textContent = f.name;
@@ -386,15 +423,9 @@ function handleFile(f) {
   const reader = new FileReader();
   if (f.name.toLowerCase().endsWith('.pdf')) {
     reader.onload = e => {
-      const bytes = new Uint8Array(e.target.result);
-      let text = '';
-      for (let i = 0; i < bytes.length; i++) {
-        const c = bytes[i];
-        if (c >= 32 && c < 127) text += String.fromCharCode(c);
-        else if (c === 10 || c === 13) text += '\n';
-      }
-      fileContent = text.replace(/ {3,}/g,'  ').replace(/\n{4,}/g,'\n\n').trim().slice(0,40000);
-      checkReady();
+      const bytes = new Uint8Array(e.target.result); let text = '';
+      for (let i = 0; i < bytes.length; i++) { const c = bytes[i]; if (c >= 32 && c < 127) text += String.fromCharCode(c); else if (c === 10 || c === 13) text += '\n'; }
+      fileContent = text.replace(/ {3,}/g,'  ').replace(/\n{4,}/g,'\n\n').trim().slice(0,40000); checkReady();
     };
     reader.readAsArrayBuffer(f);
   } else {
@@ -403,23 +434,11 @@ function handleFile(f) {
   }
 }
 
-function setProgress(pct, label) {
-  progressFill.style.width = pct + '%';
-  progressLabel.textContent = label;
-}
-
 function connectDrive() {
-  const params = new URLSearchParams({
-    client_id: CLIENT_ID,
-    redirect_uri: window.location.origin + window.location.pathname,
-    response_type: 'token',
-    scope: SCOPES,
-    prompt: 'consent'
-  });
+  const params = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: window.location.origin + window.location.pathname, response_type: 'token', scope: SCOPES, prompt: 'consent' });
   window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params;
 }
 
-// Handle OAuth redirect back
 (function checkAuthRedirect() {
   if (window.location.hash && window.location.hash.includes('access_token')) {
     const p = new URLSearchParams(window.location.hash.slice(1));
@@ -431,26 +450,35 @@ function connectDrive() {
 function refreshAuthUI() {
   if (accessToken) {
     authDot.classList.add('connected');
-    authText.innerHTML = '<strong>Google Drive connected</strong> — reports will save to the shared QA folder';
-    btnAuth.textContent = 'Disconnect';
-    btnAuth.classList.add('disconnect');
+    authText.innerHTML = '<strong>Google Drive connected</strong> — paste a Drive link or save reports automatically';
+    btnAuth.textContent = 'Disconnect'; btnAuth.classList.add('disconnect');
+    btnFetch.disabled = !driveLinkInput.value.trim();
   } else {
     authDot.classList.remove('connected');
-    authText.textContent = 'Connect Google Drive to save reports automatically';
-    btnAuth.textContent = 'Connect';
-    btnAuth.classList.remove('disconnect');
+    authText.textContent = 'Connect Google Drive to save reports and load LP docs by link';
+    btnAuth.textContent = 'Connect'; btnAuth.classList.remove('disconnect');
+    btnFetch.disabled = true;
   }
 }
 refreshAuthUI();
 
 btnAuth.addEventListener('click', () => {
-  if (accessToken) {
-    accessToken = null;
-    refreshAuthUI();
-  } else {
-    connectDrive();
-  }
+  if (accessToken) { accessToken = null; refreshAuthUI(); checkReady(); } else { connectDrive(); }
 });
+
+function checkReady() {
+  const teacher = document.getElementById('teacher').value;
+  const subject = document.getElementById('subject').value;
+  const grade = document.getElementById('grade').value;
+  const apiKey = apiKeyInput.value.trim();
+  btnGenerate.disabled = !(teacher && subject && grade && fileContent && apiKey);
+}
+['teacher','subject','grade','lessoncode'].forEach(id => {
+  document.getElementById(id).addEventListener('change', checkReady);
+  document.getElementById(id).addEventListener('input', checkReady);
+});
+
+function setProgress(pct, label) { progressFill.style.width = pct + '%'; progressLabel.textContent = label; }
 
 async function saveToDrive(htmlContent, filename) {
   if (!accessToken) return null;
@@ -459,88 +487,50 @@ async function saveToDrive(htmlContent, filename) {
   const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n${htmlContent}\r\n--${boundary}--`;
   const resp = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', {
     method: 'POST',
-    headers: {
-      'Authorization': 'Bearer ' + accessToken,
-      'Content-Type': `multipart/related; boundary=${boundary}`
-    },
+    headers: { 'Authorization': 'Bearer ' + accessToken, 'Content-Type': `multipart/related; boundary=${boundary}` },
     body
   });
-  if (!resp.ok) {
-    const err = await resp.json();
-    throw new Error(err.error?.message || 'Drive upload failed');
-  }
+  if (!resp.ok) { const e = await resp.json(); throw new Error(e.error?.message || 'Drive upload failed'); }
   const data = await resp.json();
   return `https://docs.google.com/document/d/${data.id}/edit`;
 }
 
-async function callClaude(lessonText, apiKey) {
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+async function callGemini(lessonText, apiKey) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+  const resp = await fetch(url, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 1000,
-      system: QA_SYSTEM_PROMPT,
-      messages: [{role:'user', content:`Please evaluate this Huddle lesson production doc and return the JSON QA report:\n\n${lessonText}`}]
+      system_instruction: { parts: [{ text: QA_SYSTEM_PROMPT }] },
+      contents: [{ role: 'user', parts: [{ text: `Evaluate this Huddle LP doc:\n\n${lessonText}` }] }],
+      generationConfig: { temperature: 0.2, maxOutputTokens: 2048 }
     })
   });
   if (!resp.ok) {
-    const err = await resp.json().catch(() => ({}));
-    throw new Error(err.error?.message || ('Claude API error ' + resp.status));
+    const e = await resp.json().catch(()=>({}));
+    throw new Error(e.error?.message || 'Gemini API error ' + resp.status);
   }
   const data = await resp.json();
-  const raw = data.content.filter(b => b.type === 'text').map(b => b.text).join('');
+  const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
   return JSON.parse(raw.replace(/```json|```/g,'').trim());
 }
 
 function buildReportHTML(result, meta) {
-  const verdictLabels = {ready:'🟢 Ready to Film', fix:'🟡 Fix Before Filming', rework:'🔴 Needs Rework'};
-  const verdictColor = {ready:'#2D7D46', fix:'#B8860B', rework:'#C0392B'};
-  const verdictBg = {ready:'#E8F5E9', fix:'#FFF8E1', rework:'#FDECEA'};
-  const tagColors = {'Gates':'#E65100','Design':'#283593','Language':'#00695C','Engagement':'#880E4F','You Do':'#6A1B9A','Exit Ticket':'#F57F17','Timing':'#F57F17','Accuracy':'#B71C1C'};
-  const tagBg = {'Gates':'#FFF3E0','Design':'#E8EAF6','Language':'#E0F2F1','Engagement':'#FCE4EC','You Do':'#F3E5F5','Exit Ticket':'#FFF9C4','Timing':'#FFF8E1','Accuracy':'#FFEBEE'};
-  const activeOk = result.learnerActiveTime.percent >= 50;
-
-  const strengths = result.strengths.map((s,i) => `<tr><td style="padding:6px 10px;border:none;color:#2D7D46;font-weight:bold;font-size:12px;vertical-align:top;width:24px">${i+1}.</td><td style="padding:6px 10px;border:none;font-size:12px;line-height:1.5">${s}</td></tr>`).join('');
-  const fixes = result.fixes.map(f => `<tr><td style="padding:8px 10px;border:1px solid #ddd;background:${tagBg[f.tag]||'#f5f5f5'};color:${tagColors[f.tag]||'#333'};font-weight:bold;font-size:11px;white-space:nowrap;vertical-align:top">${f.tag}</td><td style="padding:8px 10px;border:1px solid #ddd;font-size:12px;line-height:1.5">${f.text}</td></tr>`).join('');
-
-  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
-body{font-family:Arial,sans-serif;margin:24px;color:#1A1A2E;font-size:13px}
-.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #E8A020}
-.verdict{padding:10px 16px;border-radius:6px;text-align:center;background:${verdictBg[result.verdict]};min-width:160px}
-.scores{display:flex;gap:10px;margin-bottom:8px}
-.tile{flex:1;text-align:center;padding:10px;border-radius:6px;border:1px solid #ddd}
-.tile-num{font-size:24px;font-weight:bold}
-.tile-lbl{font-size:11px}
-.section-bar{background:#1A1A2E;color:white;padding:6px 12px;font-size:12px;font-weight:bold;margin:16px 0 8px;border-radius:3px}
-table{width:100%;border-collapse:collapse}
-</style></head><body>
-<div class="header">
-  <div>
-    <div style="color:#E8A020;font-size:16px;font-weight:bold;margin-bottom:4px">HUDDLE QA REPORT</div>
-    <div style="font-size:14px;font-weight:bold;margin-bottom:3px">${meta.lessonCode ? meta.lessonCode+' · ' : ''}${result.lessonTitle||'Lesson'}</div>
-    <div style="font-size:11px;color:#666">${meta.subject} · ${meta.grade} · ${meta.teacher}</div>
-    <div style="font-size:11px;color:#999;font-style:italic">Reviewed: ${new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'})}</div>
-  </div>
-  <div class="verdict"><div style="font-weight:bold;font-size:13px;color:${verdictColor[result.verdict]}">${verdictLabels[result.verdict]}</div></div>
-</div>
-<div class="scores">
-  <div class="tile" style="background:#E8F5E9"><div class="tile-num" style="color:#2D7D46">${result.scores.yes}</div><div class="tile-lbl" style="color:#2D7D46">YES</div></div>
-  <div class="tile" style="background:#FFF8E1"><div class="tile-num" style="color:#B8860B">${result.scores.partial}</div><div class="tile-lbl" style="color:#B8860B">PARTIAL</div></div>
-  <div class="tile" style="background:#FDECEA"><div class="tile-num" style="color:#C0392B">${result.scores.flag}</div><div class="tile-lbl" style="color:#C0392B">FLAG</div></div>
-  <div class="tile" style="background:#F5F5F5"><div class="tile-num" style="color:#666">${result.scores.na}</div><div class="tile-lbl" style="color:#666">N/A</div></div>
-</div>
-<div style="padding:8px 14px;border-radius:6px;background:${activeOk?'#E8F5E9':'#FFF8E1'};border:1px solid ${activeOk?'#A5D6A7':'#FFE082'};color:${activeOk?'#2D7D46':'#B8860B'};font-size:12px;font-weight:bold;display:inline-block;margin-bottom:3px">Learner active time: ~${result.learnerActiveTime.percent}%</div>
+  const vLabels = {ready:'🟢 Ready to Film', fix:'🟡 Fix Before Filming', rework:'🔴 Needs Rework'};
+  const vColor = {ready:'#2D7D46', fix:'#B8860B', rework:'#C0392B'};
+  const vBg = {ready:'#E8F5E9', fix:'#FFF8E1', rework:'#FDECEA'};
+  const tColor = {'Gates':'#E65100','Design':'#283593','Language':'#00695C','Engagement':'#880E4F','You Do':'#6A1B9A','Exit Ticket':'#F57F17','Timing':'#F57F17','Accuracy':'#B71C1C'};
+  const tBg = {'Gates':'#FFF3E0','Design':'#E8EAF6','Language':'#E0F2F1','Engagement':'#FCE4EC','You Do':'#F3E5F5','Exit Ticket':'#FFF9C4','Timing':'#FFF8E1','Accuracy':'#FFEBEE'};
+  const aOk = result.learnerActiveTime.percent >= 50;
+  const strengths = result.strengths.map((s,i)=>`<tr><td style="padding:6px 10px;border:none;color:#2D7D46;font-weight:bold;font-size:12px;vertical-align:top;width:24px">${i+1}.</td><td style="padding:6px 10px;border:none;font-size:12px;line-height:1.5">${s}</td></tr>`).join('');
+  const fixes = result.fixes.map(f=>`<tr><td style="padding:8px 10px;border:1px solid #ddd;background:${tBg[f.tag]||'#f5f5f5'};color:${tColor[f.tag]||'#333'};font-weight:bold;font-size:11px;white-space:nowrap;vertical-align:top">${f.tag}</td><td style="padding:8px 10px;border:1px solid #ddd;font-size:12px;line-height:1.5">${f.text}</td></tr>`).join('');
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;margin:24px;color:#1A1A2E;font-size:13px}.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #E8A020}.scores{display:flex;gap:10px;margin-bottom:8px}.tile{flex:1;text-align:center;padding:10px;border-radius:6px;border:1px solid #ddd}.tile-num{font-size:24px;font-weight:bold}.tile-lbl{font-size:11px}.section-bar{background:#1A1A2E;color:white;padding:6px 12px;font-size:12px;font-weight:bold;margin:16px 0 8px;border-radius:3px}table{width:100%;border-collapse:collapse}</style></head><body>
+<div class="header"><div><div style="color:#E8A020;font-size:16px;font-weight:bold;margin-bottom:4px">HUDDLE QA REPORT</div><div style="font-size:14px;font-weight:bold;margin-bottom:3px">${meta.lessonCode?meta.lessonCode+' · ':''}${result.lessonTitle||'Lesson'}</div><div style="font-size:11px;color:#666">${meta.subject} · ${meta.grade} · ${meta.teacher}</div><div style="font-size:11px;color:#999;font-style:italic">Reviewed: ${new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'})}</div></div><div style="padding:10px 16px;border-radius:6px;text-align:center;background:${vBg[result.verdict]};min-width:160px"><div style="font-weight:bold;font-size:13px;color:${vColor[result.verdict]}">${vLabels[result.verdict]}</div></div></div>
+<div class="scores"><div class="tile" style="background:#E8F5E9"><div class="tile-num" style="color:#2D7D46">${result.scores.yes}</div><div class="tile-lbl" style="color:#2D7D46">YES</div></div><div class="tile" style="background:#FFF8E1"><div class="tile-num" style="color:#B8860B">${result.scores.partial}</div><div class="tile-lbl" style="color:#B8860B">PARTIAL</div></div><div class="tile" style="background:#FDECEA"><div class="tile-num" style="color:#C0392B">${result.scores.flag}</div><div class="tile-lbl" style="color:#C0392B">FLAG</div></div><div class="tile" style="background:#F5F5F5"><div class="tile-num" style="color:#666">${result.scores.na}</div><div class="tile-lbl" style="color:#666">N/A</div></div></div>
+<div style="padding:8px 14px;border-radius:6px;background:${aOk?'#E8F5E9':'#FFF8E1'};border:1px solid ${aOk?'#A5D6A7':'#FFE082'};color:${aOk?'#2D7D46':'#B8860B'};font-size:12px;font-weight:bold;display:inline-block;margin-bottom:3px">Learner active time: ~${result.learnerActiveTime.percent}%</div>
 <div style="font-size:11px;color:#888;margin-bottom:12px">${result.learnerActiveTime.note}</div>
-<div class="section-bar">WHAT WENT WELL</div>
-<table><tbody>${strengths}</tbody></table>
-<div class="section-bar">FIX BEFORE FILMING</div>
-<table><thead><tr><th style="padding:7px 10px;background:#f5f5f5;border:1px solid #ddd;font-size:11px;text-align:left;width:110px">Category</th><th style="padding:7px 10px;background:#f5f5f5;border:1px solid #ddd;font-size:11px;text-align:left">Observation</th></tr></thead><tbody>${fixes}</tbody></table>
+<div class="section-bar">WHAT WENT WELL</div><table><tbody>${strengths}</tbody></table>
+<div class="section-bar">FIX BEFORE FILMING</div><table><thead><tr><th style="padding:7px 10px;background:#f5f5f5;border:1px solid #ddd;font-size:11px;text-align:left;width:110px">Category</th><th style="padding:7px 10px;background:#f5f5f5;border:1px solid #ddd;font-size:11px;text-align:left">Observation</th></tr></thead><tbody>${fixes}</tbody></table>
 </body></html>`;
 }
 
@@ -555,21 +545,15 @@ btnGenerate.addEventListener('click', async () => {
 
   btnGenerate.disabled = true;
   progressBar.style.display = 'block';
-  driveStatus.innerHTML = '';
-  downloadArea.innerHTML = '';
-  verdictBadge.innerHTML = '';
-
+  driveStatus.innerHTML = ''; downloadArea.innerHTML = ''; verdictBadge.innerHTML = '';
   statusPanel.className = 'status-panel show status-running';
-  statusIcon.textContent = '⏳';
-  statusTitle.textContent = 'Reviewing lesson…';
-  statusBody.textContent = '';
+  statusIcon.textContent = '⏳'; statusTitle.textContent = 'Reviewing lesson…'; statusBody.textContent = '';
   setProgress(10, 'Reading lesson doc…');
 
   try {
     await new Promise(r => setTimeout(r, 200));
     setProgress(30, 'Evaluating against QA framework…');
-
-    const result = await callClaude(fileContent, apiKey);
+    const result = await callGemini(fileContent, apiKey);
     setProgress(75, 'Building report…');
 
     const date = new Date().toISOString().slice(0,10);
@@ -578,49 +562,39 @@ btnGenerate.addEventListener('click', async () => {
 
     setProgress(88, accessToken ? 'Saving to Google Drive…' : 'Preparing download…');
 
-    const verdictLabels = {ready:'🟢 Ready to Film', fix:'🟡 Fix Before Filming', rework:'🔴 Needs Rework'};
-    const verdictClass = {ready:'verdict-ready', fix:'verdict-fix', rework:'verdict-rework'};
-    const statusClass = {ready:'done-ready', fix:'done-fix', rework:'done-rework'};
+    const vLabels = {ready:'🟢 Ready to Film', fix:'🟡 Fix Before Filming', rework:'🔴 Needs Rework'};
+    const vClass = {ready:'verdict-ready', fix:'verdict-fix', rework:'verdict-rework'};
+    const sClass = {ready:'done-ready', fix:'done-fix', rework:'done-rework'};
 
     let driveUrl = null;
     if (accessToken) {
-      try {
-        driveUrl = await saveToDrive(html, fname);
-      } catch(e) {
-        driveStatus.innerHTML = `<div class="drive-error">⚠️ Drive save failed: ${e.message}. Report downloaded locally instead.</div>`;
-      }
+      try { driveUrl = await saveToDrive(html, fname); }
+      catch(e) { driveStatus.innerHTML = `<div class="drive-error">⚠️ Drive save failed: ${e.message}</div>`; }
     }
 
     setProgress(100, '');
     await new Promise(r => setTimeout(r, 200));
-    progressBar.style.display = 'none';
-    progressLabel.textContent = '';
+    progressBar.style.display = 'none'; progressLabel.textContent = '';
 
-    statusPanel.className = `status-panel show status-${statusClass[result.verdict]}`;
-    statusIcon.textContent = result.verdict === 'ready' ? '✅' : result.verdict === 'fix' ? '⚠️' : '🔴';
+    statusPanel.className = `status-panel show status-${sClass[result.verdict]}`;
+    statusIcon.textContent = result.verdict==='ready' ? '✅' : result.verdict==='fix' ? '⚠️' : '🔴';
     statusTitle.textContent = 'Report ready';
-    verdictBadge.innerHTML = `<span class="verdict-badge ${verdictClass[result.verdict]}">${verdictLabels[result.verdict]}</span>`;
+    verdictBadge.innerHTML = `<span class="verdict-badge ${vClass[result.verdict]}">${vLabels[result.verdict]}</span>`;
     statusBody.textContent = `${result.scores.yes} yes · ${result.scores.partial} partial · ${result.scores.flag} flag · ${result.scores.na} N/A  ·  Learner active time ~${result.learnerActiveTime.percent}%`;
 
     const blob = new Blob([html], {type:'application/msword'});
     const dlUrl = URL.createObjectURL(blob);
-
-    downloadArea.innerHTML = `<a class="btn-download" href="${dlUrl}" download="${fname}.doc">⬇ Download report</a>${driveUrl ? `<a class="btn-drive" href="${driveUrl}" target="_blank">✓ Open in Drive</a>` : ''}`;
-
-    if (driveUrl && !driveStatus.textContent) {
-      driveStatus.innerHTML = `<div class="drive-saving">✓ Saved to Huddle QA Reports folder</div>`;
-    }
+    downloadArea.innerHTML = `<a class="btn-download" href="${dlUrl}" download="${fname}.doc">⬇ Download report</a>${driveUrl?`<a class="btn-drive" href="${driveUrl}" target="_blank">✓ Open in Drive</a>`:''}`;
+    if (driveUrl) driveStatus.innerHTML = `<div class="drive-saving">✓ Saved to Huddle QA Reports folder</div>`;
 
   } catch(err) {
     progressBar.style.display = 'none';
     statusPanel.className = 'status-panel show status-error';
-    statusIcon.textContent = '❌';
-    statusTitle.textContent = 'Something went wrong';
+    statusIcon.textContent = '❌'; statusTitle.textContent = 'Something went wrong';
     statusBody.textContent = err.message || 'Please try again.';
   }
 
-  btnGenerate.disabled = false;
-  checkReady();
+  btnGenerate.disabled = false; checkReady();
 });
 
 checkReady();
